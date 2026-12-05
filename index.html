@@ -2,7 +2,7 @@
 <html lang="ha"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dawisu.Ng - G9-GROUP | Cheapest Data</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap');
 *{box-sizing:border-box;font-family:'Outfit',system-ui;margin:0;padding:0}
@@ -30,7 +30,6 @@ button:active{transform:scale(.98)}
 #splash{position:fixed;inset:0;z-index:999;background:#06000f;background-image:radial-gradient(circle at 50% 30%,#4a148c,transparent 60%),radial-gradient(circle at 50% 80%,#ff2e93,transparent 50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 </style></head><body>
 
-<!-- ===== SPLASH / LOGO + BACKGROUND ===== -->
 <div id="splash">
 <div style="font-size:100px;filter:drop-shadow(0 0 40px #ff2e93)">💎</div>
 <h1 style="font-size:52px;font-weight:900">Dawisu<span style="color:#ff8a00">.Ng</span></h1>
@@ -39,7 +38,6 @@ button:active{transform:scale(.98)}
 <p style="margin-top:24px;font-size:11px;opacity:.6">Loading Dawisu.Ng...</p>
 </div>
 
-<!-- ===== HEADER LOGO + BACKGROUND ===== -->
 <div class="h">
 <div style="font-size:36px;line-height:1">💎</div>
 <h1>Dawisu<span>.Ng</span></h1>
@@ -48,7 +46,6 @@ button:active{transform:scale(.98)}
 <div style="background:rgba(0,0,0,.3);display:inline-block;padding:6px 14px;border-radius:20px;font-size:11px;margin-top:8px" id="balT">₦0 • Wallet</div>
 </div>
 
-<!-- ===== LOGIN ===== -->
 <div id="login" class="c" style="margin-top:20px;text-align:center">
 <div style="font-size:60px">💎</div><h3>Barka da zuwa Dawisu.Ng</h3>
 <p style="font-size:12px;opacity:.6;margin:8px 0">MTN • Airtel • Glo • 9mobile • Etisalat • OPay • PalmPay</p>
@@ -59,7 +56,6 @@ button:active{transform:scale(.98)}
 <p style="font-size:10px;opacity:.5;margin-top:12px">Admin? <a href="#" onclick="showAdmin();return false" style="color:#ff8a00">Shiga Admin Panel</a></p>
 </div>
 
-<!-- ===== APP ===== -->
 <div id="app" class="hidden">
 <div class="c bal"><p style="font-size:11px">WALLET BALANCE</p><h1 id="bN" style="font-size:40px">₦0</h1><p style="font-size:11px" id="uShow"></p><div style="background:rgba(0,0,0,.25);display:inline-block;padding:6px 14px;border-radius:20px;font-size:11px;margin-top:8px">💳 OPay / PalmPay: 09026133849 • Hadi Gwani Dahiru</div></div>
 
@@ -71,18 +67,25 @@ button:active{transform:scale(.98)}
 
 <div id="dep" class="c"><h3>💰 Deposit - OPay / PalmPay</h3>
 <div style="display:flex;gap:8px;margin:10px 0"><button id="btnOPay" class="bankBtn active" onclick="selBank('OPay')">OPay</button><button id="btnPalmPay" class="bankBtn" onclick="selBank('PalmPay')">PalmPay</button></div>
-<div style="background:#6a0dad;padding:18px;border-radius:16px;text-align:center"><p style="font-size:11px" id="bankLabel">OPAY - Umar muhammda</p><h1 style="font-size:32px;margin:8px 0" id="bankNum">09026133849</h1><p>👤 Hadi Gwani Dahiru</p><button onclick="navigator.clipboard.writeText('09026133849');alert('An kwafa lambar!')" style="background:rgba(255,255,255,.2);width:auto;padding:8px 18px;font-size:12px">📋 Kwafa Lamba</button></div>
+<div style="background:#6a0dad;padding:18px;border-radius:16px;text-align:center"><p style="font-size:11px" id="bankLabel">OPAY - Hadi Gwani Dahiru</p><h1 style="font-size:32px;margin:8px 0" id="bankNum">09026133849</h1><p>👤 Hadi Gwani Dahiru</p><button onclick="navigator.clipboard.writeText('09026133849');alert('An kwafa lambar!')" style="background:rgba(255,255,255,.2);width:auto;padding:8px 18px;font-size:12px">📋 Kwafa Lamba</button></div>
 <input id="depN" type="number" placeholder="Nawa ka tura? Misali 1000">
 <input id="depTrans" placeholder="Transaction ID / Session ID (Dole)">
 <button onclick="depN()">✅ Na Tura - Aika zuwa Admin</button>
-<p style="font-size:11px;opacity:.6;text-align:center">1. Tura kudi zuwa 7035678779<br>2. Saka Trans ID<br>3. Danna button - Admin zai tabbatar, balance zai shiga</p></div>
+<p style="font-size:11px;opacity:.6;text-align:center">1. Tura kudi zuwa 09026133849<br>2. Saka Trans ID<br>3. Danna button - Admin zai tabbatar, balance zai shiga</p></div>
 
-<div id="data" class="c hidden"><h3>📱 Siyan Data - Direct</h3>
+<div id="data" class="c hidden"><h3>📱 Siyan Data - MZ DATA • Riba ₦80</h3>
 <div class="net-grid"><div class="net active" id="net-mtn" onclick="setNet('MTN')">MTN</div><div class="net" id="net-airtel" onclick="setNet('Airtel')">Airtel</div><div class="net" id="net-glo" onclick="setNet('Glo')">Glo</div><div class="net" id="net-9mobile" onclick="setNet('9mobile')">9M / Etisalat</div></div>
 <input id="dPhone" placeholder="Lambar waya 080...">
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0">
-<div class="plan active" onclick="pick(this,300)"><b>1GB</b><br>₦300</div><div class="plan" onclick="pick(this,600)"><b>2GB</b><br>₦600</div><div class="plan" onclick="pick(this,900)"><b>3GB</b><br>₦900</div><div class="plan" onclick="pick(this,1500)"><b>5GB</b><br>₦1500</div><div class="plan" onclick="pick(this,3000)"><b>10GB</b><br>₦3000</div><div class="plan" onclick="pick(this,6000)"><b>20GB</b><br>₦6000</div></div>
-<input id="dAmount" type="number" value="300"><button onclick="doPay('DATA')">🚀 Siya Data - <span id="selNet">MTN</span></button></div>
+<div class="plan active" onclick="pick(this,480)"><b>1GB</b><br>₦480</div>
+<div class="plan" onclick="pick(this,880)"><b>2GB</b><br>₦880</div>
+<div class="plan" onclick="pick(this,1180)"><b>3GB</b><br>₦1180</div>
+<div class="plan" onclick="pick(this,2080)"><b>5GB</b><br>₦2080</div>
+<div class="plan" onclick="pick(this,4080)"><b>10GB</b><br>₦4080</div>
+<div class="plan" onclick="pick(this,8080)"><b>20GB</b><br>₦8080</div>
+</div>
+<input id="dAmount" type="number" value="480"><button onclick="doPay('DATA')">🚀 Siya Data - <span id="selNet">MTN</span></button>
+<p style="font-size:11px;opacity:.6;text-align:center;margin-top:8px">1GB ₦480 • 2GB ₦880 • 3GB ₦1180 • 5GB ₦2080 • 10GB ₦4080 • 20GB ₦8080<br>Duka Networks farashi daya • MZ DATA</p></div>
 
 <div id="air" class="c hidden"><h3>📞 Siyan Airtime</h3>
 <div class="net-grid"><div class="net active" id="net2-mtn" onclick="setNet2('MTN')">MTN</div><div class="net" id="net2-airtel" onclick="setNet2('Airtel')">Airtel</div><div class="net" id="net2-glo" onclick="setNet2('Glo')">Glo</div><div class="net" id="net2-9mobile" onclick="setNet2('9mobile')">9M</div></div>
@@ -93,19 +96,22 @@ button:active{transform:scale(.98)}
 <div class="c" style="text-align:center"><p>💎 Dawisu.Ng • G9-GROUP</p><p style="font-size:10px;opacity:.6">OPay / PalmPay: 09026133849 • Hadi Gwani Dahiru • Kano</p><button onclick="location.reload()" style="background:rgba(255,255,255,.08);margin-top:10px">Logout</button></div>
 </div>
 
-<!-- ===== PIN MODAL ===== -->
 <div id="pm" class="hidden modal"><div class="c" style="width:90%;max-width:400px"><h3 id="pt" style="text-align:center">🔐 PIN</h3><input id="pV" type="password" placeholder="••••" maxlength="4" inputmode="numeric" style="text-align:center;font-size:26px"><p id="pE" style="color:#ff2e93;display:none;text-align:center"></p><button onclick="cP()">Tabbatar PIN 💎</button><button style="background:rgba(255,255,255,.08)" onclick="document.getElementById('pm').classList.add('hidden')">Soke</button></div></div>
 
-<!-- ===== ADMIN PANEL ===== -->
-<div id="adminDiv" class="hidden modal"><div class="c" style="width:95%;max-width:500px;max-height:90vh;overflow:auto"><h3>🛡️ ADMIN PANEL - Dawisu.Ng</h3><input id="adminPIN" type="password" placeholder="Admin PIN - 0909"><button onclick="adminLogin()">Shiga Admin</button><div id="adminContent" class="hidden"><h4 style="margin:12px 0">Pending Deposits:</h4><div id="pendingList" style="background:rgba(0,0,0,.4);padding:12px;border-radius:12px;font-size:12px"></div><button onclick="document.getElementById('adminDiv').classList.add('hidden')" style="background:rgba(255,255,255,.1)">Rufe</button></div></div></div>
+<div id="adminDiv" class="hidden modal"><div class="c" style="width:95%;max-width:500px;max-height:90vh;overflow:auto"><h3>🛡️ ADMIN PANEL - Dawisu.Ng</h3><input id="adminPIN" type="password" placeholder="Admin PIN"><button onclick="adminLogin()">Shiga Admin</button><div id="adminContent" class="hidden"><h4 style="margin:12px 0">Pending Deposits:</h4><div id="pendingList" style="background:rgba(0,0,0,.4);padding:12px;border-radius:12px;font-size:12px"></div><button onclick="document.getElementById('adminDiv').classList.add('hidden')" style="background:rgba(255,255,255,.1)">Rufe</button></div></div></div>
 
 <script>
 const ADMIN_WHATSAPP="2347012869066";
-const ADMIN_PIN=9]8998"; // CANZA WANNAN! Saka PIN naka na sirri
+const ADMIN_PIN="0909"; // !!! CANZA WANNAN - Saka PIN naka na sirri, misali "7391" - Kada ka bar 0909 !!!
 const VERCEL_API="/api/buy-data";
-const MZ_PLANS={MTN:{300:530,600:531,900:539,1500:529,3000:591,6000:592},Airtel:{300:601,600:602,900:603,1500:604,3000:605,6000:606},Glo:{300:611,600:612,900:613,1500:614,3000:615,6000:616},"9mobile":{300:621,600:622,900:623,1500:624,3000:625,6000:626}};
+// DAWISU.NG - MZ DATA ONLY - RIBA ₦80 A KOWACCE
+// Farashin da ka sayar: 480, 880, 1180, 2080, 4080, 8080
+// MZ Cost:           400, 800, 1100, 2000, 4000, 8000
+// Riba:               80,  80,  80,   80,   80,   80
+// Value = Plan ID na MZ - Duba a MZ Dashboard ka tabbatar
+const MZ_PLANS={MTN:{480:530,880:531,1180:539,2080:529,4080:591,8080:592},Airtel:{480:601,880:602,1180:603,2080:604,4080:605,8080:606},Glo:{480:611,880:612,1180:613,2080:614,4080:615,8080:616},"9mobile":{480:621,880:622,1180:623,2080:624,4080:625,8080:626}};
 let g='',u='',bN=0,pe='',hi=[],curNet='MTN',curNet2='MTN',selBankName='OPay';
-function selBank(b){selBankName=b;document.getElementById('bankLabel').innerText=b.toUpperCase()+' - Umar muhammad';document.getElementById('btnOPay').className=b=='OPay'?'bankBtn active':'bankBtn';document.getElementById('btnPalmPay').className=b=='PalmPay'?'bankBtn active':'bankBtn';}
+function selBank(b){selBankName=b;document.getElementById('bankLabel').innerText=b.toUpperCase()+' - Hadi Gwani Dahiru';document.getElementById('btnOPay').className=b=='OPay'?'bankBtn active':'bankBtn';document.getElementById('btnPalmPay').className=b=='PalmPay'?'bankBtn active':'bankBtn';}
 function ld(){try{let d=JSON.parse(localStorage.getItem('dawisu_'+u)||'{}');bN=d.bN||0;hi=d.hi||[];}catch(e){}}
 function sv(){localStorage.setItem('dawisu_'+u,JSON.stringify({bN:bN,hi:hi}));}
 function sO(){u=document.getElementById('ph').value.trim();if(u.length<10)return alert('Saka lambar waya');g=Math.floor(100000+Math.random()*900000)+'';document.getElementById('oD').innerText=g;document.getElementById('s2').classList.remove('hidden');ld();}
@@ -116,13 +122,12 @@ function pick(el,a){document.querySelectorAll('.plan').forEach(p=>p.classList.re
 function setNet(n){curNet=n;document.querySelectorAll('[id^="net-"]').forEach(e=>e.classList.remove('active'));document.getElementById('net-'+n.toLowerCase()).classList.add('active');document.getElementById('selNet').innerText=n;}
 function setNet2(n){curNet2=n;document.querySelectorAll('[id^="net2-"]').forEach(e=>e.classList.remove('active'));document.getElementById('net2-'+n.toLowerCase()).classList.add('active');}
 function depN(){let a=parseFloat(document.getElementById('depN').value)||0;let tid=document.getElementById('depTrans').value.trim();if(a<100)return alert('Min ₦100');if(!tid)return alert('Saka Transaction ID - Dole ne don tabbatarwa');
-// Ajiye pending a localStorage na admin
 let pend=JSON.parse(localStorage.getItem('dawisu_pending')||'[]');pend.push({user:u,amount:a,bank:selBankName,tid:tid,time:new Date().toLocaleString()});localStorage.setItem('dawisu_pending',JSON.stringify(pend));
 hi.unshift('⏳ DEPOSIT PENDING ₦'+a+' via '+selBankName+' TID:'+tid+' - Jira Admin ya tabbatar');sv();up();
-let msg=encodeURIComponent('💰 DEPOSIT REQUEST\nUser: '+u+'\nAmount: ₦'+a+'\nBank: '+selBankName+' 70356787798\nTID: '+tid);window.open('https://wa.me/'+ADMIN_WHATSAPP+'?text='+msg,'_blank');alert('✅ An aika zuwa Admin! Idan ya tabbatar da kudi a OPay, balance zai shiga.');}
+let msg=encodeURIComponent('💰 DEPOSIT REQUEST\nUser: '+u+'\nAmount: ₦'+a+'\nBank: '+selBankName+' 09026133849\nTID: '+tid);window.open('https://wa.me/'+ADMIN_WHATSAPP+'?text='+msg,'_blank');alert('✅ An aika zuwa Admin! Idan ya tabbatar da kudi a OPay, balance zai shiga.');}
 function doPay(t){pe=t;document.getElementById('pm').classList.remove('hidden');document.getElementById('pt').innerText='🔐 PIN - '+t+' ('+(t=='DATA'?curNet:curNet2)+')';document.getElementById('pV').value='';}
 async function cP(){let p=document.getElementById('pV').value,s=localStorage.getItem('pin_'+u)||'1234';if(p!==s){document.getElementById('pE').style.display='block';document.getElementById('pE').innerText='❌ PIN ba daidai';return;}document.getElementById('pm').classList.add('hidden');
-if(pe=='DATA'){let a=parseFloat(document.getElementById('dAmount').value)||300;let phone=document.getElementById('dPhone').value.trim();if(!phone||phone.length<10)return alert('Saka lambar waya');if(a>bN)return alert('Balance bai isa ₦'+a+' - Yi Deposit tukuna');bN-=a;up();alert('⏳ Ana tura '+curNet+' ₦'+a+' zuwa '+phone+'...');
+if(pe=='DATA'){let a=parseFloat(document.getElementById('dAmount').value)||480;let phone=document.getElementById('dPhone').value.trim();if(!phone||phone.length<10)return alert('Saka lambar waya');if(a>bN)return alert('Balance bai isa ₦'+a+' - Yi Deposit tukuna');bN-=a;up();alert('⏳ Ana tura '+curNet+' ₦'+a+' zuwa '+phone+'...');
 try{let planId=(MZ_PLANS[curNet]||MZ_PLANS.MTN)[a]||530;let res=await fetch(VERCEL_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'DATA',network:curNet,phone:phone,plan_id:planId,amount:a,user:u})});let data=await res.json();if(data.success){hi.unshift('✅ DATA '+curNet+' ₦'+a+' - '+phone+' Ref:'+(data.reference||''));alert('🎉 DATA YA SHIGA!');}else{bN+=a;hi.unshift('❌ DATA FAILED - An mayar da ₦'+a+' - '+(data.message||''));alert('❌ Bai yi ba - An mayar da kudi: '+(data.message||''));}}catch(e){bN+=a;hi.unshift('❌ DATA ERROR - An mayar da ₦'+a);alert('❌ Network Error - An mayar da ₦'+a);}}
 else{let a=parseFloat(document.getElementById('aAmount').value)||0;let phone=document.getElementById('aPhone').value.trim();if(a<50)return alert('Min ₦50');if(a>bN)return alert('Balance bai isa');bN-=a;up();try{let res=await fetch(VERCEL_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'AIRTIME',network:curNet2,phone:phone,amount:a,user:u})});let data=await res.json();if(data.success){hi.unshift('✅ AIRTIME '+curNet2+' ₦'+a+' - '+phone);alert('🎉 AIRTIME YA SHIGA!');}else{bN+=a;alert('❌ Bai yi ba - An mayar da kudi');}}catch(e){bN+=a;alert('❌ Network Error - An mayar da kudi');}}
 sv();up();}
