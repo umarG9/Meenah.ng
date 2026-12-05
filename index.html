@@ -71,11 +71,11 @@ button:active{transform:scale(.98)}
 
 <div id="dep" class="c"><h3>💰 Deposit - OPay / PalmPay</h3>
 <div style="display:flex;gap:8px;margin:10px 0"><button id="btnOPay" class="bankBtn active" onclick="selBank('OPay')">OPay</button><button id="btnPalmPay" class="bankBtn" onclick="selBank('PalmPay')">PalmPay</button></div>
-<div style="background:#6a0dad;padding:18px;border-radius:16px;text-align:center"><p style="font-size:11px" id="bankLabel">OPAY - Hadi Gwani Dahiru</p><h1 style="font-size:32px;margin:8px 0" id="bankNum">09026133849</h1><p>👤 Hadi Gwani Dahiru</p><button onclick="navigator.clipboard.writeText('09026133849');alert('An kwafa lambar!')" style="background:rgba(255,255,255,.2);width:auto;padding:8px 18px;font-size:12px">📋 Kwafa Lamba</button></div>
+<div style="background:#6a0dad;padding:18px;border-radius:16px;text-align:center"><p style="font-size:11px" id="bankLabel">OPAY - Umar muhammda</p><h1 style="font-size:32px;margin:8px 0" id="bankNum">09026133849</h1><p>👤 Hadi Gwani Dahiru</p><button onclick="navigator.clipboard.writeText('09026133849');alert('An kwafa lambar!')" style="background:rgba(255,255,255,.2);width:auto;padding:8px 18px;font-size:12px">📋 Kwafa Lamba</button></div>
 <input id="depN" type="number" placeholder="Nawa ka tura? Misali 1000">
 <input id="depTrans" placeholder="Transaction ID / Session ID (Dole)">
 <button onclick="depN()">✅ Na Tura - Aika zuwa Admin</button>
-<p style="font-size:11px;opacity:.6;text-align:center">1. Tura kudi zuwa 09026133849<br>2. Saka Trans ID<br>3. Danna button - Admin zai tabbatar, balance zai shiga</p></div>
+<p style="font-size:11px;opacity:.6;text-align:center">1. Tura kudi zuwa 7035678779<br>2. Saka Trans ID<br>3. Danna button - Admin zai tabbatar, balance zai shiga</p></div>
 
 <div id="data" class="c hidden"><h3>📱 Siyan Data - Direct</h3>
 <div class="net-grid"><div class="net active" id="net-mtn" onclick="setNet('MTN')">MTN</div><div class="net" id="net-airtel" onclick="setNet('Airtel')">Airtel</div><div class="net" id="net-glo" onclick="setNet('Glo')">Glo</div><div class="net" id="net-9mobile" onclick="setNet('9mobile')">9M / Etisalat</div></div>
@@ -101,11 +101,11 @@ button:active{transform:scale(.98)}
 
 <script>
 const ADMIN_WHATSAPP="2347012869066";
-const ADMIN_PIN="0909"; // CANZA WANNAN! Saka PIN naka na sirri
+const ADMIN_PIN=9]8998"; // CANZA WANNAN! Saka PIN naka na sirri
 const VERCEL_API="/api/buy-data";
 const MZ_PLANS={MTN:{300:530,600:531,900:539,1500:529,3000:591,6000:592},Airtel:{300:601,600:602,900:603,1500:604,3000:605,6000:606},Glo:{300:611,600:612,900:613,1500:614,3000:615,6000:616},"9mobile":{300:621,600:622,900:623,1500:624,3000:625,6000:626}};
 let g='',u='',bN=0,pe='',hi=[],curNet='MTN',curNet2='MTN',selBankName='OPay';
-function selBank(b){selBankName=b;document.getElementById('bankLabel').innerText=b.toUpperCase()+' - Hadi Gwani Dahiru';document.getElementById('btnOPay').className=b=='OPay'?'bankBtn active':'bankBtn';document.getElementById('btnPalmPay').className=b=='PalmPay'?'bankBtn active':'bankBtn';}
+function selBank(b){selBankName=b;document.getElementById('bankLabel').innerText=b.toUpperCase()+' - Umar muhammad';document.getElementById('btnOPay').className=b=='OPay'?'bankBtn active':'bankBtn';document.getElementById('btnPalmPay').className=b=='PalmPay'?'bankBtn active':'bankBtn';}
 function ld(){try{let d=JSON.parse(localStorage.getItem('dawisu_'+u)||'{}');bN=d.bN||0;hi=d.hi||[];}catch(e){}}
 function sv(){localStorage.setItem('dawisu_'+u,JSON.stringify({bN:bN,hi:hi}));}
 function sO(){u=document.getElementById('ph').value.trim();if(u.length<10)return alert('Saka lambar waya');g=Math.floor(100000+Math.random()*900000)+'';document.getElementById('oD').innerText=g;document.getElementById('s2').classList.remove('hidden');ld();}
@@ -119,7 +119,7 @@ function depN(){let a=parseFloat(document.getElementById('depN').value)||0;let t
 // Ajiye pending a localStorage na admin
 let pend=JSON.parse(localStorage.getItem('dawisu_pending')||'[]');pend.push({user:u,amount:a,bank:selBankName,tid:tid,time:new Date().toLocaleString()});localStorage.setItem('dawisu_pending',JSON.stringify(pend));
 hi.unshift('⏳ DEPOSIT PENDING ₦'+a+' via '+selBankName+' TID:'+tid+' - Jira Admin ya tabbatar');sv();up();
-let msg=encodeURIComponent('💰 DEPOSIT REQUEST\nUser: '+u+'\nAmount: ₦'+a+'\nBank: '+selBankName+' 09026133849\nTID: '+tid);window.open('https://wa.me/'+ADMIN_WHATSAPP+'?text='+msg,'_blank');alert('✅ An aika zuwa Admin! Idan ya tabbatar da kudi a OPay, balance zai shiga.');}
+let msg=encodeURIComponent('💰 DEPOSIT REQUEST\nUser: '+u+'\nAmount: ₦'+a+'\nBank: '+selBankName+' 70356787798\nTID: '+tid);window.open('https://wa.me/'+ADMIN_WHATSAPP+'?text='+msg,'_blank');alert('✅ An aika zuwa Admin! Idan ya tabbatar da kudi a OPay, balance zai shiga.');}
 function doPay(t){pe=t;document.getElementById('pm').classList.remove('hidden');document.getElementById('pt').innerText='🔐 PIN - '+t+' ('+(t=='DATA'?curNet:curNet2)+')';document.getElementById('pV').value='';}
 async function cP(){let p=document.getElementById('pV').value,s=localStorage.getItem('pin_'+u)||'1234';if(p!==s){document.getElementById('pE').style.display='block';document.getElementById('pE').innerText='❌ PIN ba daidai';return;}document.getElementById('pm').classList.add('hidden');
 if(pe=='DATA'){let a=parseFloat(document.getElementById('dAmount').value)||300;let phone=document.getElementById('dPhone').value.trim();if(!phone||phone.length<10)return alert('Saka lambar waya');if(a>bN)return alert('Balance bai isa ₦'+a+' - Yi Deposit tukuna');bN-=a;up();alert('⏳ Ana tura '+curNet+' ₦'+a+' zuwa '+phone+'...');
