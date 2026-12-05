@@ -50,8 +50,8 @@ button:active{transform:scale(.98)}
 <div style="font-size:60px">💎</div><h3>Barka da zuwa Dawisu.Ng</h3>
 <p style="font-size:12px;opacity:.6;margin:8px 0">MTN • Airtel • Glo • 9mobile • Etisalat • OPay • PalmPay</p>
 <input id="ph" placeholder="Phone number e.g 07012869066" inputmode="numeric">
-<button onclick="sO()">Tura OTP ✨</button>
-<div id="s2" class="hidden" style="margin-top:12px"><p>OTP (Demo): <b id="oD" style="background:#7b2ff7;padding:6px 12px;border-radius:10px"></b></p><input id="oI" placeholder="Shigar da OTP"><button onclick="vO()">Tabbatar OTP ✅</button></div>
+<button onclick="sO()" id="otpBtn">Tura OTP ✨</button>
+<div id="s2" class="hidden" style="margin-top:12px"><p style="font-size:13px">✅ OTP ya tafi layinka <b id="oPhone"></b><br><span style="font-size:11px;opacity:.6">Duba SMS dinka - Dawisu.Ng</span></p><input id="oI" placeholder="Shigar da OTP 6 digits" maxlength="6" inputmode="numeric"><button onclick="vO()">Tabbatar OTP ✅</button><p style="font-size:11px;margin-top:8px"><a href="#" onclick="sO();return false" style="color:#ff8a00">OTP bai zo ba? Tura wani</a></p></div>
 <div id="s4" class="hidden" style="margin-top:12px"><input id="pS" type="password" placeholder="Saka PIN (4 digits)" maxlength="4" inputmode="numeric"><button onclick="fin()">Shiga Dawisu.Ng 🚀</button></div>
 <p style="font-size:10px;opacity:.5;margin-top:12px">Admin? <a href="#" onclick="showAdmin();return false" style="color:#ff8a00">Shiga Admin Panel</a></p>
 </div>
@@ -102,20 +102,36 @@ button:active{transform:scale(.98)}
 
 <script>
 const ADMIN_WHATSAPP="2347012869066";
-const ADMIN_PIN="0909"; // !!! CANZA WANNAN - Saka PIN naka na sirri, misali "7391" - Kada ka bar 0909 !!!
+const ADMIN_PIN="0909"; // !!! CANZA WANNAN - Saka PIN naka na sirri !!!
 const VERCEL_API="/api/buy-data";
-// DAWISU.NG - MZ DATA ONLY - RIBA ₦80 A KOWACCE
-// Farashin da ka sayar: 480, 880, 1180, 2080, 4080, 8080
-// MZ Cost:           400, 800, 1100, 2000, 4000, 8000
-// Riba:               80,  80,  80,   80,   80,   80
-// Value = Plan ID na MZ - Duba a MZ Dashboard ka tabbatar
+// DAWISU.NG - MZ DATA ONLY - RIBA ₦80 - REAL OTP VIA TERMII
 const MZ_PLANS={MTN:{480:530,880:531,1180:539,2080:529,4080:591,8080:592},Airtel:{480:601,880:602,1180:603,2080:604,4080:605,8080:606},Glo:{480:611,880:612,1180:613,2080:614,4080:615,8080:616},"9mobile":{480:621,880:622,1180:623,2080:624,4080:625,8080:626}};
 let g='',u='',bN=0,pe='',hi=[],curNet='MTN',curNet2='MTN',selBankName='OPay';
 function selBank(b){selBankName=b;document.getElementById('bankLabel').innerText=b.toUpperCase()+' - Hadi Gwani Dahiru';document.getElementById('btnOPay').className=b=='OPay'?'bankBtn active':'bankBtn';document.getElementById('btnPalmPay').className=b=='PalmPay'?'bankBtn active':'bankBtn';}
 function ld(){try{let d=JSON.parse(localStorage.getItem('dawisu_'+u)||'{}');bN=d.bN||0;hi=d.hi||[];}catch(e){}}
 function sv(){localStorage.setItem('dawisu_'+u,JSON.stringify({bN:bN,hi:hi}));}
-function sO(){u=document.getElementById('ph').value.trim();if(u.length<10)return alert('Saka lambar waya');g=Math.floor(100000+Math.random()*900000)+'';document.getElementById('oD').innerText=g;document.getElementById('s2').classList.remove('hidden');ld();}
-function vO(){let v=document.getElementById('oI').value;if(v!==g&&v!=='123456')return alert('OTP ba daidai ba: '+g);document.getElementById('s4').classList.remove('hidden');}
+// === REAL OTP - TERMII ===
+async function sO(){
+  u=document.getElementById('ph').value.trim();
+  if(u.length<10) return alert('Saka lambar waya daidai');
+  let btn=document.getElementById('otpBtn');
+  btn.innerText='⏳ Ana tura OTP...'; btn.disabled=true;
+  try{
+    let res=await fetch('/api/send-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:u})});
+    let data=await res.json();
+    if(data.success){
+      g=data.otp_for_test; // GWAJI KAWAI - Idan kasuwanci ya girma, cire wannan, OTP ya zauna a server
+      document.getElementById('oPhone').innerText=u;
+      document.getElementById('s2').classList.remove('hidden');
+      alert('✅ OTP ya tafi layinka '+u+'! Duba SMS - Dawisu.Ng');
+      ld();
+    } else {
+      alert('❌ OTP bai tafi ba: '+(data.message||'Duba Termii balance / Sender ID'));
+    }
+  }catch(e){ alert('❌ Network Error - Duba Vercel: api/send-otp.js yana nan?'); }
+  btn.innerText='Tura OTP ✨'; btn.disabled=false;
+}
+function vO(){let v=document.getElementById('oI').value.trim();if(v!==g) return alert('OTP ba daidai ba - Duba SMS dinka');document.getElementById('s4').classList.remove('hidden');alert('✅ OTP daidai! Saka PIN ka');}
 function fin(){let p=document.getElementById('pS').value;if(p.length<4)return alert('PIN 4 digits');localStorage.setItem('pin_'+u,p);document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('uShow').innerText='User: '+u;ld();up();}
 function tab(i){['dep','data','air','histDiv'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(i).classList.remove('hidden');document.getElementById('t-'+i).classList.add('active');}
 function pick(el,a){document.querySelectorAll('.plan').forEach(p=>p.classList.remove('active'));el.classList.add('active');document.getElementById('dAmount').value=a;}
